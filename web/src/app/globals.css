@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Watchlist palette. Light by day; dark follows the OS for evening scans on a phone. */
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --sunk: #eef1f5;
+  --line: #e2e6ec;
+  --line-strong: #c9cfd8;
+  --ink: #12161c;
+  --ink-2: #485060;
+  --ink-3: #636c7a;
+  --brand: #2a5fd6;
+  --brand-hover: #214db3;
+  --brand-ink: #ffffff;
+  --brand-soft: #e7eefc;
+  --up: #0f7a56;
+  --up-soft: #e1f3ea;
+  --down: #c2352b;
+  --down-soft: #fbe8e6;
+  --warn: #8f5500;
+  --warn-soft: #fcf0d9;
+  --shadow: 0 12px 32px -12px rgb(18 22 28 / 0.22), 0 2px 6px -2px rgb(18 22 28 / 0.08);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1014;
+    --panel: #14181e;
+    --sunk: #1b2028;
+    --line: #242a33;
+    --line-strong: #353c47;
+    --ink: #e9ecf1;
+    --ink-2: #aeb5c1;
+    --ink-3: #8d96a4;
+    --brand: #6f9dff;
+    --brand-hover: #8db1ff;
+    --brand-ink: #0a0f1c;
+    --brand-soft: #1a2640;
+    --up: #3fcf92;
+    --up-soft: #10261d;
+    --down: #ff7064;
+    --down-soft: #2c1513;
+    --warn: #f2b65c;
+    --warn-soft: #2a2010;
+    --shadow: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
+  --color-up: var(--up);
+  --color-up-soft: var(--up-soft);
+  --color-down: var(--down);
+  --color-down-soft: var(--down-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --shadow-sheet: var(--shadow);
+  --radius-ctl: 6px;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    accent-color: var(--brand);
+    caret-color: var(--brand);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--brand-soft);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--ink-3);
+  }
+}
+
+/* The ticker reads like a price: tight, tabular, never wrapping. */
+.figure {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Row action keys stay out of the way until the row is pointed at, focused or selected. */
+.row-keys {
+  opacity: 0;
+  pointer-events: none;
+}
+.row:hover .row-keys,
+.row:focus-within .row-keys,
+.row[data-selected="true"] .row-keys {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none) {
+  .row-keys {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row-keys {
+    transition: opacity 120ms ease-out;
+  }
+  /* New rows tick in once, like a price update; never on later re-renders. */
+  .tick-in {
+    animation: tick-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .pane-in {
+    animation: pane-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes tick-in {
+  from {
+    background-color: var(--brand-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

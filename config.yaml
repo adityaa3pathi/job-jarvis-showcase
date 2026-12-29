@@ -1,0 +1,40 @@
+# Plan "Outstanding Questions" defaults. All are proposals the owner has not yet confirmed.
+daily_cap: 5
+per_portal_limit: 3
+min_pause_s: 20
+retention_days: 90
+years_rounding: down
+fit_bar: 4
+max_years_asked: 4  # owner, 30 Nov 2026: a minimum of 4+ years is off-target (no upper cap)
+freetext_questions: pause_all
+llm:
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  timeout_s: 30
+  send_contact_details: false
+  # On AWS: Nova answers when Gemini fails. Check the model id in the Bedrock console.
+  # bedrock_model: global.amazon.nova-2-lite-v1:0
+  # bedrock_region: ap-south-1
+ranking:
+  fit_score: 62  # 0-100 score at which a found job counts as a fit (web shows it green)
+  owner_years: 2  # jobs asking 4+ years score 40 at most (dropped by max_years_asked)
+  embed_text: title_requirements  # stage 3 re-embed (owner, 30 Nov 2026); re-keys every vector
+  embed_new_per_run: 6000  # one-off: 3 daily runs clear the ~16k backlog, then set 600
+discovery:
+  # Stage 4 filters (owner switched all three on, 30 Nov 2026; rules v7). Measured with
+  # evals/run_discovery_eval.py. Drop reasons: off_target_title, outside_india.
+  title_filter: true  # keywords + embedding similarity to the target roles
+  title_margin: 0.05
+  region_words: true  # "US Remote"/"EMEA" in the title; Seoul, Taipei, "americas", "eu"
+  social_location: true  # Bluesky/Mastodon/Telegram/Reddit: place read from the post text
+  foreign_tab: true  # English jobs abroad kept in the Foreign tab instead of dropped (rules v8)
+forms:
+  # Stage 5 (owner switched both on, 1 Dec 2026). Form-fill eval: 61/90, 0 wrong, 0 wrongly marked fact.
+  loose_options: true  # "Yes" picks "Yes, I am"
+  personal_from_saved: true  # personal/EEO questions from saved answers, shown as check
+outreach:
+  jobs_per_day: 10
+  first_emails_per_day: 20
+  linkedin_invites_per_day: 20
+  people_per_company: 2
+  follow_up_days: [4, 10]
